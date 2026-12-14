@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "QR Sender: Backend tests",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "pytest", "-q", "tests"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "QR Sender: Frontend build",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "build"],
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "QR Sender: Deploy main to Render",
+      "type": "shell",
+      "command": "git",
+      "args": ["push", "origin", "main"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": ["QR Sender: Backend tests", "QR Sender: Frontend build"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}

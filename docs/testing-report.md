@@ -1,19 +1,20 @@
 # Testing report
 
-Run on the development host on 14 Dec 2026.
+Run on the development host on 14 Dec 2026 against the local project checkout. No live backend or Cloudflare bucket was available.
 
 ## Completed
 
 - Python syntax compilation succeeded for backend, tests and desktop receiver.
-- `python -m pytest -q backend/tests`: **6 passed**. Coverage includes auth/logout, tenant isolation, public upload, receiver download/acknowledgement, multi-file delivery status, owner download access while pending, traversal and double-extension handling, MIME mismatch, size limits, preview/thumbnail authorization, CORS, response headers and request throttling.
-- `npm run build`: succeeded with Vite 8.4.2.
-- `npm audit --offline`: **0 vulnerabilities** reported for the locked JavaScript dependency tree.
+- `python -m pytest -q backend/tests`: **6 passed** after the deployment changes. Coverage includes auth/logout, tenant isolation, public upload, receiver download/acknowledgement, multi-file delivery status, owner download access while pending, traversal and double-extension handling, MIME mismatch, size limits, preview/thumbnail authorization, CORS, response headers and request throttling.
+- `npm run build`: succeeded with Vite 8.4.2 after the deployment changes.
+- `npm audit --offline --audit-level=moderate`: **0 vulnerabilities** reported from the local lockfile cache. This is not a current online advisory check.
+- `render.yaml` parsed as YAML; `frontend/vercel.json` and `.vscode/tasks.json` parsed as JSON; `git diff --check` found no whitespace errors.
 
 ## Not run
 
-- `pip-audit`: not installed; Python dependency advisory check is incomplete. The test host used older globally installed FastAPI/PyJWT/Pillow versions than the new project requirements.
-- QR image/PDF generation: `qrcode` package is unavailable in the test environment.
+- `pip-audit`: not installed; Python dependency advisory check is incomplete. The test host used older globally installed FastAPI 0.141.1, PyJWT 2.10.1, and Pillow 12.0.0 than the requirements specify.
+- Backend QR PNG/PDF download routes: Python `qrcode` package is unavailable in the test environment. The frontend QR dependency successfully encoded a public upload URL as PNG, but physical scanning was not tested.
 - PySide6 receiver build/run, media playback, and Qt PDF preview were not tested.
-- Real-browser PDF rendering, iPhone/Android behavior, malware scanning, multi-worker throttling, OS installers, and live phone-to-desktop delivery were not tested.
+- Real-browser PDF rendering, iPhone/Android behavior, malware scanning, multi-worker throttling, OS installers, live phone-to-desktop delivery, Neon connectivity, and Cloudflare R2 upload/download were not tested.
 
-The local tests do not establish production readiness. Install the new dependency constraints and repeat the unrun checks before deploying publicly.
+The local tests do not establish production readiness. Install the requirements into the project environment and repeat the unrun checks after Neon/R2 credentials are configured. The Render free service sleeps after inactivity; the Free Render database is not selected because it expires after 30 days.

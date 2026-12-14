@@ -30,7 +30,8 @@ dist/
 coverage/
 build/
 *.spec.bak
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 .idea/
 work/
 Thumbs.db

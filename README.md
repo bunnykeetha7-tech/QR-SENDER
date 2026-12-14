@@ -24,7 +24,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`, create an owner account and register your business. The permanent QR points to its `/shop/{slug}` page. API docs are at `http://localhost:8000/docs`.
+Open `http://localhost:5173`, create an owner account and register your business. The permanent QR points to its `/upload/{slug}` page. API docs are at `http://localhost:8000/docs`.
 
 ## Desktop receiver
 
@@ -44,15 +44,9 @@ Copy `backend/.env.example` to `backend/.env`. Local defaults use SQLite and dis
 
 ## Public cloud deployment
 
-The prepared production architecture uses Vercel for the React website, Render for FastAPI and PostgreSQL, and private Cloudflare R2 for uploaded objects. Render runs Alembic migrations before deploy; the API binds to `0.0.0.0:$PORT`. The desktop receiver connects outbound to the hosted API and does not expose a port on the shop computer.
+The Render Blueprint deploys the React site as a static site and FastAPI as a Python web service. File objects live in a private Cloudflare R2 bucket; PostgreSQL is external so the app does not rely on Render's expiring Free Postgres. See [deployment setup](docs/deployment.md) for required environment variables, VS Code tasks, automatic deployment, custom domains, and free-tier limits.
 
-Wait until you provide/purchase the real domain; this project intentionally does not choose one. Set the Vercel project root to `frontend`, build command to `npm run build`, output directory to `dist`, and `VITE_API_URL` to the HTTPS `api` hostname. In Render, set `PUBLIC_BASE_URL` to the root HTTPS website address and `ALLOWED_ORIGINS` to the website origin. Add the root domain to Vercel and the API hostname to the Render web service, then apply the DNS records provided by both services in Cloudflare. New QR codes use stable `/upload/{business-slug}` URLs. Existing `/shop/{slug}` routes remain accepted.
-
-Create an R2 bucket with public access disabled and an API token scoped to that bucket. Add its account ID, bucket name, access key ID, and secret to Render's environment settings. Never place these provider credentials in GitHub, source files, or frontend variables. The Render Blueprint selects paid always-on compute and PostgreSQL plans; review current charges before creating resources. R2 billing depends on current storage and request usage.
-
-For GitHub, sign in using the VS Code Accounts menu or GitHub Pull Requests extension and authorize this repository. Open this folder in VS Code, use Source Control to publish the `main` branch to `bunnykeetha7-tech/QR-SENDER`, then verify the Actions workflow passes. Never put a personal access token in a remote URL or commit it. The GitHub repository is currently empty, so this project copy will initialize its first `main` branch.
-
-Deployment files: `render.yaml`, `frontend/vercel.json`, `.github/workflows/ci.yml`, and `backend/migrations/`. Source: [QR-SENDER on GitHub](https://github.com/bunnykeetha7-tech/QR-SENDER).
+The source repository is [QR-SENDER on GitHub](https://github.com/bunnykeetha7-tech/QR-SENDER). GitHub Actions runs backend tests and the frontend build. Render is configured to deploy after those checks pass. Use the VS Code task `QR Sender: Deploy main to Render` after committing your changes.
 
 Docker Compose is included as a development convenience. The backend is at `backend/app/main.py`, the React site at `frontend/src/main.jsx`, the receiver at `desktop_receiver/main.py`, and technical notes are in `docs/`.
 
