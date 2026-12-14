@@ -64,6 +64,7 @@ class Upload(Base):
     order_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
     message: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[str] = mapped_column(String(30), default="pending")
+    upload_token_hash: Mapped[str | None] = mapped_column(String(64), nullable=True, unique=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     business: Mapped[Business] = relationship(back_populates="uploads")
     files: Mapped[list["FileRecord"]] = relationship(back_populates="upload", cascade="all, delete-orphan")

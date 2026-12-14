@@ -22,7 +22,7 @@ def owner(c, label="A"):
 
 def upload_text(c,slug,name="note.txt",content=b"safe test content"):
     session=c.post(f"/api/public/upload/{slug}/create",json={"customer_name":"Test"}).json()
-    return c.post(f"/api/public/upload/{slug}/file",data={"upload_id":str(session["upload_id"])},files={"file":(name,content,"application/octet-stream")})
+    return c.post(f"/api/public/upload/{slug}/file",headers={"X-Upload-Token":session["upload_token"]},data={"upload_id":str(session["upload_id"])},files={"file":(name,content,"application/octet-stream")})
 
 def test_auth_is_required_and_tampered_and_logged_out_tokens_are_rejected():
     with audit_client() as c:
@@ -69,8 +69,10 @@ def test_oversized_upload_is_rejected_and_preview_is_authorized_and_nosniff():
         settings_response=c.put("/api/business/settings",headers=h,json={"max_file_mb":1})
         assert settings_response.status_code==200
         session=c.post(f"/api/public/upload/{slug}/create",json={}).json()
+        upload_headers={"X-Upload-Token":session["upload_token"]}
+        assert c.post(f"/api/public/upload/{slug}/file",headers={"X-Upload-Token":"wrong"},data={"upload_id":str(session["upload_id"])},files={"file":("note.txt",b"safe","text/plain")}).status_code==404
         try:
-            big=c.post(f"/api/public/upload/{slug}/file",data={"upload_id":str(session["upload_id"])},files={"file":("large.txt",b"x"*(1024*1024+1),"text/plain")})
+            big=c.post(f"/api/public/upload/{slug}/file",headers=upload_headers,data={"upload_id":str(session["upload_id"])},files={"file":("large.txt",b"x"*(1024*1024+1),"text/plain")})
             assert big.status_code==413
         finally: settings.max_file_mb=50
         buf=BytesIO();Image.new("RGB",(3,3),"blue").save(buf,format="PNG")

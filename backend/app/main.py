@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from collections import defaultdict, deque
 from pathlib import Path
-import hashlib, secrets, re, time, threading, tempfile
+import hashlib, secrets, re, time, threading, tempfile, hmac
 import logging
 from urllib.parse import quote, urlsplit
 
@@ -77,7 +77,7 @@ def cleanup_expired_uploads():
         db.close()
 
 app=FastAPI(title="QR Sender API",version="0.1.0",lifespan=lifespan,docs_url=None if settings.environment.lower()=="production" else "/docs",redoc_url=None if settings.environment.lower()=="production" else "/redoc")
-app.add_middleware(CORSMiddleware,allow_origins=settings.cors_origins,allow_methods=["GET","POST","PUT","DELETE","OPTIONS"],allow_headers=["Authorization","Content-Type"],allow_credentials=False)
+app.add_middleware(CORSMiddleware,allow_origins=settings.cors_origins,allow_methods=["GET","POST","PUT","DELETE","OPTIONS"],allow_headers=["Authorization","Content-Type","X-Upload-Token"],allow_credentials=False)
 _rate_lock=threading.Lock(); _rate_events=defaultdict(deque)
 _RATE_POLICIES=(("/api/auth/login",12,60),("/api/auth/register",5,3600),("/api/public/upload/",50,60),("/api/public/upload/",250,3600))
 
@@ -231,13 +231,19 @@ def create_upload(slug:str,data:dict,db:Session=Depends(get_db)):
         value=data.get(key)
         if value is not None and (not isinstance(value,str) or len(value)>limit):raise HTTPException(400,f"{key} is invalid or too long")
         values[key]=value
-    u=Upload(business_id=b.id,**values);db.add(u);db.commit();db.refresh(u)
-    return {"upload_id":u.id,"reference_id":f"QS-{u.id:08d}"}
+    raw_token=secrets.token_urlsafe(32)
+    u=Upload(business_id=b.id,upload_token_hash=hashlib.sha256(raw_token.encode()).hexdigest(),**values);db.add(u);db.commit();db.refresh(u)
+    return {"upload_id":u.id,"upload_token":raw_token,"reference_id":f"QS-{u.id:08d}"}
+
+def verify_upload_session(upload:Upload,token:str|None):
+    if not token or not upload.upload_token_hash or not hmac.compare_digest(upload.upload_token_hash,hashlib.sha256(token.encode()).hexdigest()):
+        raise HTTPException(404,"Upload session not found")
 
 @app.post("/api/public/upload/{slug}/file")
-async def upload_file(slug:str,upload_id:int=Form(...),file:UploadFile=File(...),db:Session=Depends(get_db)):
+async def upload_file(slug:str,upload_id:int=Form(...),file:UploadFile=File(...),upload_token:str|None=Header(default=None,alias="X-Upload-Token"),db:Session=Depends(get_db)):
     b=db.scalar(select(Business).where(Business.business_slug==slug)); u=db.get(Upload,upload_id)
     if not b or not u or u.business_id!=b.id: raise HTTPException(404,"Upload session not found")
+    verify_upload_session(u,upload_token)
     allowed=set(b.allowed_extensions.split(",")) & ALLOWED
     if len(u.files)>=b.max_files: raise HTTPException(413,"Too many files")
     name=safe_name(file.filename); ext=name.rsplit(".",1)[-1].lower() if "." in name else ""
@@ -267,9 +273,10 @@ async def upload_file(slug:str,upload_id:int=Form(...),file:UploadFile=File(...)
         if temp_path: temp_path.unlink(missing_ok=True)
 
 @app.post("/api/public/upload/{slug}/complete")
-def complete_upload(slug:str,data:dict,db:Session=Depends(get_db)):
+def complete_upload(slug:str,data:dict,upload_token:str|None=Header(default=None,alias="X-Upload-Token"),db:Session=Depends(get_db)):
     b=db.scalar(select(Business).where(Business.business_slug==slug)); u=db.get(Upload,int(data.get("upload_id",0)))
     if not b or not u or u.business_id!=b.id: raise HTTPException(404,"Upload session not found")
+    verify_upload_session(u,upload_token)
     if not u.files: raise HTTPException(400,"Attach at least one file")
     return {"reference_id":f"QS-{u.id:08d}","status":"received"}
 
