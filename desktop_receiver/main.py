@@ -1,6 +1,107 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíãŽ·N‹Z–‹­¦ëeŠw¬Üˆˆ‰EHM•¹‘•È‘•Í­Ñ½ÀÉ••¥Ù•È¸A½±±ÌÑ¡”‘ÕÉ…‰±”IMPÅÕ•Õ”ì]•‰M½­•Ð¥Ì½ÁÑ¥½¹…°¸ˆˆˆ4)¥µÁ½ÉÐÍåÌ°½Ì°©Í½¸°¡…Í¡±¥ˆ°Ñ•µÁ™¥±”4)™É½´Á…Ñ¡±¥ˆ¥µÁ½ÉÐA…Ñ 4)¥µÁ½ÉÐ¡ÑÑÁà4)™É½´ÕÉ±±¥ˆ¹Á…ÉÍ”¥µÁ½ÉÐÕÉ±ÍÁ±¥Ð4)™É½´AåM¥‘”Ø¹EÑ½É”¥µÁ½ÉÐE=‰©•Ð°EQ¥µ•È°M¥¹…°°EÐ°EUÉ°4)™É½´AåM¥‘”Ø¹EÑÕ¤¥µÁ½ÉÐEA¥áµ…À°E•Í­Ñ½ÁM•ÉÙ¥•Ì°E%½¸4)™É½´AåM¥‘”Ø¹EÑ]¥‘•ÑÌ¥µÁ½ÉÐEÁÁ±¥…Ñ¥½¸±E5…¥¹]¥¹‘½Ü±E]¥‘•Ð±EY	½á1…å½ÕÐ±E!	½á1…å½ÕÐ±E1…‰•°±EAÕÍ¡	ÕÑÑ½¸±E1¥¹•‘¥Ð±E1¥ÍÑ]¥‘•Ð±E1¥ÍÑ]¥‘•Ñ%Ñ•´±E¥±•¥…±½œ±E5•ÍÍ…•	½à±EMåÍÑ•µQÉ…å%½¸±E5•¹Ô±E¥…±½œ±EM±¥‘•È±EMÉ½±±É•„4(4)=9%õA…Ñ ¹¡½µ” ¤¼ˆ¹ÅÈµÍ•¹‘•Èˆ¼‰É••¥Ù•È¹©Í½¸ˆ4)±…ÍÌ]½É­•È¡E=‰©•Ð¤è4(€€€ÕÁ‘…Ñ•õM¥¹…°¡±¥ÍÐ±ÍÑÈ¤4(€€€‘•˜}}¥¹¥Ñ}|¡Í•±˜±‰…Í”±Ñ½­•¸±‘•ÍÐ¤èÍÕÁ•È ¤¹}}¥¹¥Ñ}| ¤íÍ•±˜¹‰…Í”õ‰…Í”¹ÉÍÑÉ¥À œ¼œ¤íÍ•±˜¹Ñ½­•¸õÑ½­•¸íÍ•±˜¹‘•ÍÐõA…Ñ ¡‘•ÍÐ¤4(€€€‘•˜¡•…‘•ÉÌ¡Í•±˜¤éÉ•ÑÕÉ¸ì‰ÕÑ¡½É¥é…Ñ¥½¸ˆé˜‰	•…É•ÈíÍ•±˜¹Ñ½­•¹ô‰ô4(€€€‘•˜Á½±°¡Í•±˜¤è4(€€€€€€€ÑÉäè4(€€€€€€€€€€€¥˜¹½ÐÍ•±˜¹‰…Í”¹ÍÑÉ¥À ¤éÉ…¥Í”Y…±Õ•ÉÉ½È ‰¹Ñ•ÈÑ¡”ÁÕ‰±¥ŒA$!QQALUI0‰•™½É”½¹¹•Ñ¥¹œˆ¤4(€€€€€€€€€€€Á…ÉÍ•õÕÉ±ÍÁ±¥Ð¡Í•±˜¹‰…Í”¤4(€€€€€€€€€€€¥˜Á…ÉÍ•¹Í¡•µ”„ô‰¡ÑÑÁÌˆ…¹Á…ÉÍ•¹¡½ÍÑ¹…µ”¹½Ð¥¸ì‰±½…±¡½ÍÐˆ°ˆÄÈÜ¸À¸À¸Äˆ°ˆèèÄ‰ôéÉ…¥Í”Y…±Õ•ÉÉ½È ‰UÍ”!QQAL™½È„¹½¸µ±½…°EHM•¹‘•ÈÍ•ÉÙ•Èˆ¤4(€€€€€€€€€€€Í•±˜¹‘•ÍÐ¹µ­‘¥È¡Á…É•¹ÑÌõQÉÕ”±•á¥ÍÑ}½¬õQÉÕ”¤4(€€€€€€€€€€€Ý¥Ñ ¡ÑÑÁà¹±¥•¹Ð¡Ñ¥µ•½ÕÐôØÀ¤…ÌŒè4(€€€€€€€€€€€€€€€Œ¹Á½ÍÐ¡Í•±˜¹‰…Í”¬ˆ½…Á¤½É••¥Ù•È½½¹¹•Ðˆ±¡•…‘•ÉÌõÍ•±˜¹¡•…‘•ÉÌ ¤¤¹É…¥Í•}™½É}ÍÑ…ÑÕÌ ¤4(€€€€€€€€€€€€€€€Á•¹‘¥¹œõŒ¹•Ð¡Í•±˜¹‰…Í”¬ˆ½…Á¤½É••¥Ù•È½Á•¹‘¥¹œˆ±¡•…‘•ÉÌõÍ•±˜¹¡•…‘•ÉÌ ¤¤¹©Í½¸ ¤4(€€€€€€€€€€€€€€€™½È¥Ñ•´¥¸Á•¹‘¥¹œè4(€€€€€€€€€€€€€€€€€€€‰…Í”õÍ•±˜¹‘•ÍÐ¹É•Í½±Ù” ¤íÍ…™•}¹…µ”õA…Ñ ¡¥Ñ•µl‰™¥±•¹…µ”‰t¹É•Á±…” ‰qpˆ°ˆ¼ˆ¤¤¹¹…µ”4(€€€€€€€€€€€€€€€€€€€™¥¹…°õ‰…Í”½Í…™•}¹…µ”4(€€€€€€€€€€€€€€€€€€€¥˜™¥¹…°¹Á…É•¹Ð„õ‰…Í”éÉ…¥Í”Y…±Õ•ÉÉ½È ‰U¹Í…™”™¥±•¹…µ”É••¥Ù•ˆ¤4(€€€€€€€€€€€€€€€€€€€€ŒI”µ…­¹½Ý±•‘”„ÁÉ•Ù¥½ÕÍ±äÍ…Ù•™¥±”…™Ñ•È„±½ÍÐÉ•ÍÁ½¹Í”ì¹•Ù•ÈÉ•…Ñ”„‘ÕÁ±¥…Ñ”¸4(€€€€€€€€€€€€€€€€€€€¥˜™¥¹…°¹•á¥ÍÑÌ ¤…¹¡…Í¡±¥ˆ¹Í¡„ÈÔØ¡™¥¹…°¹É•…‘}‰åÑ•Ì ¤¤¹¡•á‘¥•ÍÐ ¤ôõ¥Ñ•µl‰¡•­ÍÕ´‰tè4(€€€€€€€€€€€€€€€€€€€€€€€Œ¹Á½ÍÐ¡Í•±˜¹‰…Í”­˜ˆ½…Á¤½É••¥Ù•È½…­¹½Ý±•‘”½í¥Ñ•µl¥uôˆ±¡•…‘•ÉÌõÍ•±˜¹¡•…‘•ÉÌ ¤±©Í½¸õì‰¡•­ÍÕ´ˆé¥Ñ•µl‰¡•­ÍÕ´‰uô¤¹É…¥Í•}™½É}ÍÑ…ÑÕÌ ¤í¥Ñ•µl‰±½…±}Á…Ñ ‰tõÍÑÈ¡™¥¹…°¤í½¹Ñ¥¹Õ”4(€€€€€€€€€€€€€€€€€€€¥˜™¥¹…°¹•á¥ÍÑÌ ¤é™¥¹…°õ‰…Í”¼¡™¥¹…°¹ÍÑ•´¬ˆ´ˆ­ÍÑÈ¡¥Ñ•µl¥t¤­™¥¹…°¹ÍÕ™™¥à¤4(€€€€€€€€€€€€€€€€€€€ÈõŒ¹•Ð¡Í•±˜¹‰…Í”­˜ˆ½…Á¤½É••¥Ù•È½‘½Ý¹±½…½í¥Ñ•µl¥uôˆ±¡•…‘•ÉÌõÍ•±˜¹¡•…‘•ÉÌ ¤¤íÈ¹É…¥Í•}™½É}ÍÑ…ÑÕÌ ¤4(€€€€€€€€€€€€€€€€€€€™±Ñ•µÁ}¹…µ”õÑ•µÁ™¥±”¹µ­ÍÑ•µÀ¡ÁÉ•™¥àôˆ¹ÅÈµÍ•¹‘•È´ˆ±ÍÕ™™¥àôˆ¹Á…ÉÐˆ±‘¥Èõ‰…Í”¤íÑ•µÀõA…Ñ ¡Ñ•µÁ}¹…µ”¤4(€€€€€€€€€€€€€€€€€€€ÑÉäè4(€€€€€€€€€€€€€€€€€€€€€€€Ý¥Ñ ½Ì¹™‘½Á•¸¡™°‰Ýˆˆ¤…ÌÍÑÉ•…´éÍÑÉ•…´¹ÝÉ¥Ñ”¡È¹½¹Ñ•¹Ð¤4(€€€€€€€€€€€€€€€€€€€€€€€‘¥•ÍÐõ¡…Í¡±¥ˆ¹Í¡„ÈÔØ¡Ñ•µÀ¹É•…‘}‰åÑ•Ì ¤¤¹¡•á‘¥•ÍÐ ¤4(€€€€€€€€€€€€€€€€€€€€€€€¥˜‘¥•ÍÐ„õ¥Ñ•µl‰¡•­ÍÕ´‰téÉ…¥Í”Y…±Õ•ÉÉ½È ‰¥±”¡•­ÍÕ´µ¥Íµ…Ñ ˆ¤4(€€€€€€€€€€€€€€€€€€€€€€€½Ì¹É•Á±…”¡Ñ•µÀ±™¥¹…°¤4(€€€€€€€€€€€€€€€€€€€™¥¹…±±äéÑ•µÀ¹Õ¹±¥¹¬¡µ¥ÍÍ¥¹}½¬õQÉÕ”¤4(€€€€€€€€€€€€€€€€€€€Œ¹Á½ÍÐ¡Í•±˜¹‰…Í”­˜ˆ½…Á¤½É••¥Ù•È½…­¹½Ý±•‘”½í¥Ñ•µl¥uôˆ±¡•…‘•ÉÌõÍ•±˜¹¡•…‘•ÉÌ ¤±©Í½¸õì‰¡•­ÍÕ´ˆé‘¥•ÍÑô¤¹É…¥Í•}™½É}ÍÑ…ÑÕÌ ¤í¥Ñ•µl‰±½…±}Á…Ñ ‰tõÍÑÈ¡™¥¹…°¤4(€€€€€€€€€€€€€€€Í•±˜¹ÕÁ‘…Ñ•¹•µ¥Ð¡Á•¹‘¥¹œ°‰½¹¹•Ñ•ƒ
-Ü¡•­•©ÕÍÐ¹½Üˆ¤4(€€€€€€€•á•ÁÐá•ÁÑ¥½¸…Ì”éÍ•±˜¹ÕÁ‘…Ñ•¹•µ¥Ð¡mt±˜‰=™™±¥¹”ƒ
-ÜÉ•ÑÉå¥¹œ€¡í•ô¤ˆ¤4(4(4)±…ÍÌAÉ•Ù¥•Ý¥…±½œ¡E¥…±½œ¤è4(€€€‘•˜}}¥¹¥Ñ}|¡Í•±˜°¥Ñ•µÌ°¥¹‘•à°Á…É•¹Ðõ9½¹”¤è4(€€€€€€€ÍÕÁ•È ¤¹}}¥¹¥Ñ}|¡Á…É•¹Ð¤ìÍ•±˜¹¥Ñ•µÌõ¥Ñ•µÌìÍ•±˜¹¥¹‘•àõ¥¹‘•àìÍ•±˜¹é½½´ôÄ¸ÀìÍ•±˜¹Á±…å•Èõ9½¹”4(€€€€€€€Í•±˜¹Í•Ñ]¥¹‘½ÝQ¥Ñ±” ‰EHM•¹‘•È™¥±”ÁÉ•Ù¥•Üˆ¤ìÍ•±˜¹É•Í¥é” äÀÀ°ØÔÀ¤4(€€€€€€€±…å½ÕÐõEY	½á1…å½ÕÐ¡Í•±˜¤ìÑ½ÀõE!	½á1…å½ÕÐ ¤ìÍ•±˜¹Ñ¥Ñ±”õE1…‰•° ¤ìÑ½À¹…‘‘]¥‘•Ð¡Í•±˜¹Ñ¥Ñ±”¤ìÑ½À¹…‘‘MÑÉ•Ñ  ¤4(€€€€€€€Í•±˜¹ÁÉ•ØõEAÕÍ¡	ÕÑÑ½¸ ‰AÉ•Ù¥½ÕÌˆ¤ìÍ•±˜¹ÁÉ•Ø¹±¥­•¹½¹¹•Ð¡±…µ‰‘„éÍ•±˜¹Í¡½Ý}¥Ñ•´¡Í•±˜¹¥¹‘•à´Ä¤¤ìÑ½À¹…‘‘]¥‘•Ð¡Í•±˜¹ÁÉ•Ø¤4(€€€€€€€Í•±˜¹¹•áÐõEAÕÍ¡	ÕÑÑ½¸ ‰9•áÐˆ¤ìÍ•±˜¹¹•áÐ¹±¥­•¹½¹¹•Ð¡±…µ‰‘„éÍ•±˜¹Í¡½Ý}¥Ñ•´¡Í•±˜¹¥¹‘•à¬Ä¤¤ìÑ½À¹…‘‘]¥‘•Ð¡Í•±˜¹¹•áÐ¤4(€€€€€€€Í•±˜¹™Õ±°õEAÕÍ¡	ÕÑÑ½¸ ‰Õ±°ÍÉ••¸ˆ¤ìÍ•±˜¹™Õ±°¹±¥­•¹½¹¹•Ð¡Í•±˜¹Ñ½±•}™Õ±±ÍÉ••¸¤ìÑ½À¹…‘‘]¥‘•Ð¡Í•±˜¹™Õ±°¤ì±…å½ÕÐ¹…‘‘1…å½ÕÐ¡Ñ½À¤4(€€€€€€€Í•±˜¹…¹Ù…ÌõE]¥‘•Ð ¤íÍ•±˜¹…¹Ù…Í}±…å½ÕÐõEY	½á1…å½ÕÐ¡Í•±˜¹…¹Ù…Ì¤íÍ•±˜¹…¹Ù…Í}±…å½ÕÐ¹Í•Ñ½¹Ñ•¹ÑÍ5…É¥¹Ì À°À°À°À¤4(€€€€€€€ÍÉ½±°õEMÉ½±±É•„ ¤íÍÉ½±°¹Í•Ñ]¥‘•ÑI•Í¥é…‰±”¡QÉÕ”¤íÍÉ½±°¹Í•Ñ]¥‘•Ð¡Í•±˜¹…¹Ù…Ì¤í±…å½ÕÐ¹…‘‘]¥‘•Ð¡ÍÉ½±°¤4(€€€€€€€Í•±˜¹¥¹™¼õE1…‰•° ¤í±…å½ÕÐ¹…‘‘]¥‘•Ð¡Í•±˜¹¥¹™¼¤íÍ•±˜¹Í¡½Ý}¥Ñ•´¡¥¹‘•à¤4(€€€‘•˜±•…É}…¹Ù…Ì¡Í•±˜¤è4(€€€€€€€Ý¡¥±”Í•±˜¹…¹Ù…Í}±…å½ÕÐ¹½Õ¹Ð ¤è4(€€€€€€€€€€€¥Ñ•´õÍ•±˜¹…¹Ù…Í}±…å½ÕÐ¹Ñ…­•Ð À¤íÝ¥‘•Ðõ¥Ñ•´¹Ý¥‘•Ð ¤4(€€€ƒ^:ÞÚ$z{-®éÜj×ad.addWidget(QLabel("QR SENDER"));self.status=QLabel("Not connected");head.addWidget(self.status);layout.addLayout(head)
+"""QR Sender desktop receiver. Polls the durable REST queue; WebSocket is optional."""
+import sys, os, json, hashlib, tempfile
+from pathlib import Path
+import httpx
+from urllib.parse import urlsplit
+from PySide6.QtCore import QObject, QTimer, Signal, Qt, QUrl
+from PySide6.QtGui import QPixmap, QDesktopServices, QIcon
+from PySide6.QtWidgets import QApplication,QMainWindow,QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QLineEdit,QListWidget,QListWidgetItem,QFileDialog,QMessageBox,QSystemTrayIcon,QMenu,QDialog,QSlider,QScrollArea
+
+CONFIG=Path.home()/".qr-sender"/"receiver.json"
+class Worker(QObject):
+    updated=Signal(list,str)
+    def __init__(self,base,token,dest): super().__init__();self.base=base.rstrip('/');self.token=token;self.dest=Path(dest)
+    def headers(self):return {"Authorization":f"Bearer {self.token}"}
+    def poll(self):
+        try:
+            if not self.base.strip():raise ValueError("Enter the public API HTTPS URL before connecting")
+            parsed=urlsplit(self.base)
+            if parsed.scheme!="https" and parsed.hostname not in {"localhost","127.0.0.1","::1"}:raise ValueError("Use HTTPS for a non-local QR Sender server")
+            self.dest.mkdir(parents=True,exist_ok=True)
+            with httpx.Client(timeout=60) as c:
+                c.post(self.base+"/api/receiver/connect",headers=self.headers()).raise_for_status()
+                pending=c.get(self.base+"/api/receiver/pending",headers=self.headers()).json()
+                for item in pending:
+                    base=self.dest.resolve();safe_name=Path(item["filename"].replace("\\","/")).name
+                    final=base/safe_name
+                    if final.parent!=base:raise ValueError("Unsafe filename received")
+                    # Re-acknowledge a previously saved file after a lost response; never create a duplicate.
+                    if final.exists() and hashlib.sha256(final.read_bytes()).hexdigest()==item["checksum"]:
+                        c.post(self.base+f"/api/receiver/acknowledge/{item['id']}",headers=self.headers(),json={"checksum":item["checksum"]}).raise_for_status();item["local_path"]=str(final);continue
+                    if final.exists():final=base/(final.stem+"-"+str(item['id'])+final.suffix)
+                    r=c.get(self.base+f"/api/receiver/download/{item['id']}",headers=self.headers());r.raise_for_status()
+                    fd,temp_name=tempfile.mkstemp(prefix=".qr-sender-",suffix=".part",dir=base);temp=Path(temp_name)
+                    try:
+                        with os.fdopen(fd,"wb") as stream:stream.write(r.content)
+                        digest=hashlib.sha256(temp.read_bytes()).hexdigest()
+                        if digest!=item["checksum"]:raise ValueError("File checksum mismatch")
+                        os.replace(temp,final)
+                    finally:temp.unlink(missing_ok=True)
+                    c.post(self.base+f"/api/receiver/acknowledge/{item['id']}",headers=self.headers(),json={"checksum":digest}).raise_for_status();item["local_path"]=str(final)
+                self.updated.emit(pending,"Connected Â· checked just now")
+        except Exception as e:self.updated.emit([],f"Offline Â· retrying ({e})")
+
+
+class PreviewDialog(QDialog):
+    def __init__(self, items, index, parent=None):
+        super().__init__(parent); self.items=items; self.index=index; self.zoom=1.0; self.player=None
+        self.setWindowTitle("QR Sender file preview"); self.resize(900,650)
+        layout=QVBoxLayout(self); top=QHBoxLayout(); self.title=QLabel(); top.addWidget(self.title); top.addStretch()
+        self.prev=QPushButton("Previous"); self.prev.clicked.connect(lambda:self.show_item(self.index-1)); top.addWidget(self.prev)
+        self.next=QPushButton("Next"); self.next.clicked.connect(lambda:self.show_item(self.index+1)); top.addWidget(self.next)
+        self.full=QPushButton("Full screen"); self.full.clicked.connect(self.toggle_fullscreen); top.addWidget(self.full); layout.addLayout(top)
+        self.canvas=QWidget();self.canvas_layout=QVBoxLayout(self.canvas);self.canvas_layout.setContentsMargins(0,0,0,0)
+        scroll=QScrollArea();scroll.setWidgetResizable(True);scroll.setWidget(self.canvas);layout.addWidget(scroll)
+        self.info=QLabel();layout.addWidget(self.info);self.show_item(index)
+    def clear_canvas(self):
+        while self.canvas_layout.count():
+            item=self.canvas_layout.takeAt(0);widget=item.widget()
+            if widget:widget.deleteLater()
+        self.player.stop() if self.player else None
+        self.player=None
+    def show_item(self,index):
+        if not self.items:return
+        self.index=index%len(self.items);item=self.items[self.index];path=Path(item["local_path"]);self.clear_canvas()
+        self.title.setText(item.get("filename",path.name));self.info.setText(f"{path.name} Â· {path.stat().st_size/1048576:.2f} MB")
+        ext=path.suffix.lower()
+        if ext in {".jpg",".jpeg",".png",".webp",".gif"}:
+            self.pixmap=QPixmap(str(path));self.image=QLabel(alignment=Qt.AlignmentFlag.AlignCenter);self.canvas_layout.addWidget(self.image);self.scale_image()
+            zoom=QSlider(Qt.Orientation.Horizontal);zoom.setRange(25,400);zoom.setValue(100);zoom.valueChanged.connect(self.set_zoom);self.canvas_layout.addWidget(zoom)
+        elif ext in {".mp4",".webm",".mov"}:
+            try:
+                from PySide6.QtMultimedia import QMediaPlayer,QAudioOutput
+                from PySide6.QtMultimediaWidgets import QVideoWidget
+                self.player=QMediaPlayer(self);self.audio=QAudioOutput(self);self.video=QVideoWidget();self.player.setAudioOutput(self.audio);self.player.setVideoOutput(self.video);self.canvas_layout.addWidget(self.video)
+                controls=QHBoxLayout();self.play=QPushButton("Play / Pause");self.play.clicked.connect(lambda:self.player.pause() if self.player.playbackState()==QMediaPlayer.PlaybackState.PlayingState else self.player.play());controls.addWidget(self.play)
+                self.seek=QSlider(Qt.Orientation.Horizontal);self.seek.sliderMoved.connect(self.player.setPosition);self.player.positionChanged.connect(self.seek.setValue);self.player.durationChanged.connect(lambda d:self.seek.setRange(0,d));controls.addWidget(self.seek)
+                controls.addWidget(QLabel("Volume"));volume=QSlider(Qt.Orientation.Horizontal);volume.setRange(0,100);volume.setValue(70);volume.valueChanged.connect(lambda v:self.audio.setVolume(v/100));controls.addWidget(volume);self.canvas_layout.addLayout(controls)
+                self.player.errorOccurred.connect(lambda *_:self.info.setText("This video codec is not supported by the installed Qt multimedia backend. Open the file in a media player that supports this codec."))
+                self.player.setSource(QUrl.fromLocalFile(str(path)));self.player.play()
+            except ImportError:self.canvas_layout.addWidget(QLabel("Video playback is unavailable in this PySide6 installation."))
+        elif ext==".pdf":
+            try:
+                from PySide6.QtPdf import QPdfDocument
+                from PySide6.QtPdfWidgets import QPdfView
+                self.pdf=QPdfDocument(self);self.pdf.load(str(path));view=QPdfView();view.setDocument(self.pdf);self.canvas_layout.addWidget(view)
+                if self.pdf.status()!=QPdfDocument.Status.Ready:self.info.setText("The PDF could not be rendered by the installed Qt PDF component.")
+            except ImportError:
+                self.canvas_layout.addWidget(QLabel("PDF preview support is unavailable. Opening the system PDF viewer."));QDesktopServices.openUrl(QUrl.fromLocalFile(str(path)))
+        else:self.canvas_layout.addWidget(QLabel("No preview is available for this file type."))
+        self.prev.setEnabled(len(self.items)>1);self.next.setEnabled(len(self.items)>1)
+    def set_zoom(self,value):
+        self.zoom=value/100;self.scale_image()
+    def scale_image(self):
+        if hasattr(self,"image") and not self.pixmap.isNull():self.image.setPixmap(self.pixmap.scaled(self.pixmap.size()*self.zoom,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
+    def toggle_fullscreen(self):self.showNormal() if self.isFullScreen() else self.showFullScreen()
+    def keyPressEvent(self,event):
+        if event.key()==Qt.Key.Key_Right:self.show_item(self.index+1)
+        elif event.key()==Qt.Key.Key_Left:self.show_item(self.index-1)
+        else:super().keyPressEvent(event)
+
+class Window(QMainWindow):
+    def __init__(self):
+        super().__init__();self.setWindowTitle("QR Sender Receiver");self.resize(720,500);self.worker=None;self.items=[];self.received=[];self.poll_inflight=False;self.timer=QTimer(self);self.timer.timeout.connect(self.check)
+        root=QWidget();layout=QVBoxLayout(root);head=QHBoxLayout();head.addWidget(QLabel("QR SENDER"));self.status=QLabel("Not connected");head.addWidget(self.status);layout.addLayout(head)
         self.url=QLineEdit(os.environ.get("QR_SENDER_API_URL",""));self.url.setPlaceholderText("Public API HTTPS URL (for example: https://api.your-domain)");self.device=QLineEdit(os.environ.get("COMPUTERNAME","This computer"));self.token=QLineEdit();self.token.setPlaceholderText("Receiver device token");self.token.setEchoMode(QLineEdit.Password)
         for w in (self.url,self.device,self.token):layout.addWidget(w)
         row=QHBoxLayout();self.folder=QLineEdit(str(Path.home()/"QR Sender"));choose=QPushButton("Choose folder");choose.clicked.connect(self.choose_folder);row.addWidget(self.folder);row.addWidget(choose);layout.addLayout(row)
