@@ -1,6 +1,8 @@
 import os, tempfile
-os.environ["DATABASE_URL"]="sqlite:///./test_qr_sender.db"
-os.environ["STORAGE_DIR"]="./test_storage"
+from pathlib import Path
+TEST_DIR = Path(tempfile.mkdtemp(prefix="qr-sender-tests-"))
+os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DIR / 'test_qr_sender.db'}"
+os.environ["STORAGE_DIR"] = str(TEST_DIR / "storage")
 from fastapi.testclient import TestClient
 from app.main import app
 
@@ -27,3 +29,22 @@ def test_registration_business_upload_queue_and_stats():
         assert c.post(f"/api/receiver/acknowledge/{pending[0]['id']}",headers=rh,json={"checksum":pending[0]['checksum']}).status_code==200
         assert c.get('/api/dashboard/stats',headers=h).json()['completed_downloads']==2
         assert c.get('/api/uploads',headers=h).json()[0]['status']=='delivered'
+
+def test_business_upload_policy_and_receiver_registration():
+    with TestClient(app) as c:
+        email=f"policy-{os.urandom(4).hex()}@example.com"
+        auth=c.post('/api/auth/register',json={"name":"Policy Owner","email":email,"password":"a-secure-test-password"})
+        h={"Authorization":"Bearer "+auth.json()['access_token']}
+        b=c.post('/api/business',headers=h,json={"business_name":"Policy Shop"}).json()
+        changed=c.put('/api/business/settings',headers=h,json={"max_file_mb":1,"max_files":2,"allowed_extensions":["txt"]})
+        assert changed.status_code==200,changed.text
+        assert changed.json()['max_file_mb']==1 and changed.json()['max_files']==2
+        assert changed.json()['allowed_extensions']==["txt"]
+        public=c.get('/api/public/business/'+b['business_slug']).json()
+        assert public['max_file_mb']==1 and public['allowed_extensions']==["txt"]
+        invalid=c.put('/api/business/settings',headers=h,json={"max_file_mb":51})
+        assert invalid.status_code==400
+        receiver=c.post('/api/receiver/register',headers=h,json={"device_name":"Front counter"})
+        assert receiver.status_code==200
+        assert len(receiver.json()['device_token'])>=40
+        assert c.get('/api/receivers',headers=h).json()[0]['device_name']=="Front counter"

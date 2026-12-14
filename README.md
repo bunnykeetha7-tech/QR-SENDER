@@ -36,7 +36,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Create a receiver token by calling `POST /api/receiver/register` with the owner JWT and JSON `{"device_name":"Front counter PC"}`. Paste the returned `device_token` into the receiver and set its API URL to the deployed HTTPS API address (or set `QR_SENDER_API_URL`). It polls the durable pending queue, writes each item as a temporary file, verifies SHA-256, atomically renames it, and acknowledges receipt. If the shop computer is offline, the server retains queue items in its configured private storage until it reconnects. Notification support and background startup controls are planned; this initial receiver has tray minimize and manual/periodic polling.
+Register a device in the dashboard's **Desktop receiver** page and copy its one-time device token into the receiver. Set the deployed HTTPS API URL (or `QR_SENDER_API_URL`). The receiver polls the durable pending queue, writes each item as a temporary file, verifies SHA-256, atomically renames it, and acknowledges receipt. If the shop computer is offline, the server retains queue items in private storage until it reconnects. The dashboard shows receiver connectivity; the receiver supports tray minimize and periodic polling.
 
 ## Local configuration
 
@@ -53,7 +53,7 @@ Docker Compose is included as a development convenience. The backend is at `back
 ## Current MVP limits
 
 - Receiver polling is every five seconds; WebSocket is a connection stub and polling remains the reliable queue mechanism.
-- Upload rate limiting is process-local; use Cloudflare rate-limit rules or a shared limiter before scaling the API across multiple instances. Malware scanning, automated retention cleanup, duplicate-submit idempotency, email verification, and password reset are not included.
+- Upload rate limiting is process-local; use Cloudflare rate-limit rules or a shared limiter before scaling the API across multiple instances. Expired upload cleanup runs when the API starts, so it is best-effort on a scale-to-zero host. Malware scanning, duplicate-submit idempotency, email verification, and password reset are not included.
 - File types and size/count are validated; JPEG, PNG and PDF get basic signature checks. Office/media content needs deeper inspection for public production use.
 - PyInstaller configuration is provided; Windows/macOS/Linux installers have not been built or tested. Package each platform on that platform.
 - Automated API flow tests: install `backend/requirements-dev.txt`, then run `cd backend; python -m pytest`.

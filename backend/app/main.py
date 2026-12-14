@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from collections import defaultdict, deque
 from pathlib import Path
 import hashlib, secrets, re, time, threading, tempfile
+import logging
 from urllib.parse import quote, urlsplit
 
 import jwt
@@ -21,6 +22,7 @@ from .models import Business, FileRecord, QRCode, Receiver, RevokedToken, Upload
 from .security.uploads import ALLOWED_EXTENSIONS, validate_payload
 
 hashing = PasswordHasher()
+logger = logging.getLogger("qr_sender")
 DUMMY_PASSWORD_HASH=hashing.hash("dummy-password-used-for-unknown-accounts")
 ALLOWED = ALLOWED_EXTENSIONS
 def token_for(user):
@@ -49,7 +51,30 @@ async def lifespan(app):
     if settings.environment.lower() != "production":
         Base.metadata.create_all(engine)
     if settings.storage_provider.lower() == "local": Path(settings.storage_dir).mkdir(parents=True,exist_ok=True)
+    cleanup_expired_uploads()
     yield
+
+def cleanup_expired_uploads():
+    """Delete expired uploads and their stored objects; retry failed deletions next start."""
+    cutoff=now()-timedelta(days=settings.retention_days)
+    db=SessionLocal()
+    try:
+        expired=db.scalars(select(Upload).where(Upload.created_at<cutoff)).all()
+        removed=0
+        for upload in expired:
+            try:
+                for record in upload.files:
+                    storage.delete(record.storage_path)
+                db.delete(upload);removed+=1
+            except Exception:
+                logger.warning("Retention cleanup could not remove upload record %s; will retry",upload.id)
+        db.commit()
+        if removed: logger.info("Retention cleanup removed %s expired uploads",removed)
+    except Exception:
+        db.rollback()
+        logger.exception("Retention cleanup failed; it will retry on the next API start")
+    finally:
+        db.close()
 
 app=FastAPI(title="QR Sender API",version="0.1.0",lifespan=lifespan,docs_url=None if settings.environment.lower()=="production" else "/docs",redoc_url=None if settings.environment.lower()=="production" else "/redoc")
 app.add_middleware(CORSMiddleware,allow_origins=settings.cors_origins,allow_methods=["GET","POST","PUT","DELETE","OPTIONS"],allow_headers=["Authorization","Content-Type"],allow_credentials=False)
@@ -133,7 +158,7 @@ def create_business(data:dict,authorization:str|None=Header(default=None),db:Ses
     q=QRCode(business_id=b.id,token=secrets.token_urlsafe(18),public_url=f"{settings.public_base_url.rstrip('/')}/upload/{slug}"); db.add(q); db.commit()
     return business_dict(b)
 
-def business_dict(b): return {"id":b.id,"business_name":b.business_name,"business_slug":b.business_slug,"address":b.address,"phone":b.phone,"logo":b.logo,"public_url":b.qr.public_url if b.qr else None}
+def business_dict(b): return {"id":b.id,"business_name":b.business_name,"business_slug":b.business_slug,"address":b.address,"phone":b.phone,"logo":b.logo,"public_url":b.qr.public_url if b.qr else None,"max_file_mb":b.max_file_mb,"max_files":b.max_files,"allowed_extensions":sorted(set(b.allowed_extensions.split(",")) & ALLOWED)}
 
 @app.get("/api/business/me")
 def business_me(authorization:str|None=Header(default=None),db:Session=Depends(get_db)): return business_dict(business_for(owner_id(authorization,db),db))
@@ -149,6 +174,21 @@ def settings_update(data:dict,authorization:str|None=Header(default=None),db:Ses
             if key=="business_name" and not value:raise HTTPException(400,"Business name cannot be empty")
             if key=="logo" and value and urlsplit(value).scheme not in {"http","https"}:raise HTTPException(400,"Logo must use HTTP or HTTPS")
             setattr(b,key,value)
+    if "max_file_mb" in data:
+        try: value=int(data["max_file_mb"])
+        except (TypeError,ValueError): raise HTTPException(400,"Maximum file size must be a whole number")
+        if not 1<=value<=50: raise HTTPException(400,"Maximum file size must be between 1 and 50 MB")
+        b.max_file_mb=value
+    if "max_files" in data:
+        try: value=int(data["max_files"])
+        except (TypeError,ValueError): raise HTTPException(400,"Maximum file count must be a whole number")
+        if not 1<=value<=10: raise HTTPException(400,"Maximum file count must be between 1 and 10")
+        b.max_files=value
+    if "allowed_extensions" in data:
+        requested=data["allowed_extensions"]
+        if not isinstance(requested,list) or not requested or len(requested)>len(ALLOWED) or any(not isinstance(x,str) or x.lower().lstrip(".") not in ALLOWED for x in requested):
+            raise HTTPException(400,"Choose one or more supported file types")
+        b.allowed_extensions=",".join(sorted({x.lower().lstrip(".") for x in requested}))
     db.commit(); db.refresh(b); return business_dict(b)
 
 @app.get("/api/qr")
@@ -179,7 +219,7 @@ def qr_revoke(authorization:str|None=Header(default=None),db:Session=Depends(get
 def public_business(slug:str,db:Session=Depends(get_db)):
     b=db.scalar(select(Business).where(Business.business_slug==slug))
     if not b or not b.qr or not b.qr.is_active: raise HTTPException(404,"This upload page is unavailable")
-    return {"business_name":b.business_name,"logo":b.logo,"slug":slug,"max_file_mb":settings.max_file_mb,"max_files":settings.max_files,"allowed_extensions":sorted(ALLOWED)}
+    return {"business_name":b.business_name,"logo":b.logo,"slug":slug,"max_file_mb":b.max_file_mb,"max_files":b.max_files,"allowed_extensions":sorted(set(b.allowed_extensions.split(",")) & ALLOWED)}
 
 @app.post("/api/public/upload/{slug}/create")
 def create_upload(slug:str,data:dict,db:Session=Depends(get_db)):
@@ -198,17 +238,18 @@ def create_upload(slug:str,data:dict,db:Session=Depends(get_db)):
 async def upload_file(slug:str,upload_id:int=Form(...),file:UploadFile=File(...),db:Session=Depends(get_db)):
     b=db.scalar(select(Business).where(Business.business_slug==slug)); u=db.get(Upload,upload_id)
     if not b or not u or u.business_id!=b.id: raise HTTPException(404,"Upload session not found")
-    if len(u.files)>=settings.max_files: raise HTTPException(413,"Too many files")
+    allowed=set(b.allowed_extensions.split(",")) & ALLOWED
+    if len(u.files)>=b.max_files: raise HTTPException(413,"Too many files")
     name=safe_name(file.filename); ext=name.rsplit(".",1)[-1].lower() if "." in name else ""
-    if ext not in ALLOWED: raise HTTPException(415,"File type is not permitted")
-    object_key=secrets.token_hex(24); temp_path=None; limit=settings.max_file_mb*1024*1024; size=0; digest=hashlib.sha256(); head=b""
+    if ext not in allowed: raise HTTPException(415,"This business does not accept that file type")
+    object_key=secrets.token_hex(24); temp_path=None; limit=b.max_file_mb*1024*1024; size=0; digest=hashlib.sha256(); head=b""
     try:
         with tempfile.NamedTemporaryFile(prefix="qr-upload-",delete=False) as temporary:
             temp_path=Path(temporary.name)
             dst=temporary
             while chunk:=await file.read(1024*1024):
                 size+=len(chunk)
-                if size>limit: raise HTTPException(413,f"Maximum file size is {settings.max_file_mb} MB")
+                if size>limit: raise HTTPException(413,f"Maximum file size is {b.max_file_mb} MB")
                 if len(head)<512: head+=chunk[:512-len(head)]
                 digest.update(chunk); dst.write(chunk)
         if not size: raise HTTPException(400,"Empty files are not allowed")
@@ -288,7 +329,15 @@ def delete_upload(upload_id:int,authorization:str|None=Header(default=None),db:S
 
 @app.post("/api/receiver/register")
 def receiver_register(data:dict,authorization:str|None=Header(default=None),db:Session=Depends(get_db)):
-    b=business_for(owner_id(authorization,db),db); raw=secrets.token_urlsafe(36); rec=Receiver(business_id=b.id,device_name=str(data.get("device_name","This computer"))[:180],device_token_hash=hashlib.sha256(raw.encode()).hexdigest(),is_connected=True,last_seen=now()); db.add(rec); db.commit(); return {"receiver_id":rec.id,"device_token":raw}
+    b=business_for(owner_id(authorization,db),db); name=str(data.get("device_name","This computer")).strip()
+    if not name or len(name)>180: raise HTTPException(400,"Device name is required and must be 180 characters or fewer")
+    if len(db.scalars(select(Receiver).where(Receiver.business_id==b.id)).all())>=5: raise HTTPException(409,"This business already has the maximum of 5 registered receivers")
+    raw=secrets.token_urlsafe(36); rec=Receiver(business_id=b.id,device_name=name,device_token_hash=hashlib.sha256(raw.encode()).hexdigest(),is_connected=False,last_seen=None); db.add(rec); db.commit(); db.refresh(rec); return {"receiver_id":rec.id,"device_token":raw}
+
+@app.get("/api/receivers")
+def list_receivers(authorization:str|None=Header(default=None),db:Session=Depends(get_db)):
+    b=business_for(owner_id(authorization,db),db)
+    return [{"id":r.id,"device_name":r.device_name,"is_connected":bool(r.last_seen and (now()-r.last_seen).total_seconds()<30),"last_seen":r.last_seen.isoformat() if r.last_seen else None} for r in db.scalars(select(Receiver).where(Receiver.business_id==b.id).order_by(Receiver.id.desc())).all()]
 
 def get_receiver(authorization,db):
     if not authorization or not authorization.startswith("Bearer "): raise HTTPException(401,"Receiver token required")

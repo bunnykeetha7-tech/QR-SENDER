@@ -5,8 +5,10 @@ Run on the development host on 14 Dec 2026 against the local project checkout. N
 ## Completed
 
 - Python syntax compilation succeeded for backend, tests and desktop receiver.
-- `python -m pytest -q backend/tests`: **6 passed** after the deployment changes. Coverage includes auth/logout, tenant isolation, public upload, receiver download/acknowledgement, multi-file delivery status, owner download access while pending, traversal and double-extension handling, MIME mismatch, size limits, preview/thumbnail authorization, CORS, response headers and request throttling.
-- `npm run build`: succeeded with Vite 8.4.2 after the deployment changes.
+- `python -m pytest -q backend/tests`: **7 passed** after upload policy and receiver onboarding changes. Coverage includes auth/logout, tenant isolation, public upload, receiver registration/download/acknowledgement, per-business limits and file types, multi-file delivery status, owner download access while pending, traversal and double-extension handling, MIME mismatch, size limits, preview/thumbnail authorization, CORS, response headers and request throttling.
+- `npm run build`: succeeded with Vite 8.4.2 after the upload policy and receiver dashboard changes.
+- Python syntax compilation succeeded for backend application, tests and desktop receiver.
+- `python -m alembic upgrade head` succeeded against a fresh temporary SQLite database, including the new upload-policy migration.
 - `npm audit --offline --audit-level=moderate`: **0 vulnerabilities** reported from the local lockfile cache. This is not a current online advisory check.
 - `render.yaml` parsed as YAML; `frontend/vercel.json` and `.vscode/tasks.json` parsed as JSON; `git diff --check` found no whitespace errors.
 

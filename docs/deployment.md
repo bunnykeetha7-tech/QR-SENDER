@@ -35,7 +35,7 @@ The API runs Alembic migrations in its start command because Render only offers 
 | `R2_SECRET_ACCESS_KEY` | Bucket-scoped R2 secret | **Yes** |
 | `MAX_FILE_MB` | `50` (configurable) | No |
 | `MAX_FILES` | `10` (configurable) | No |
-| `RETENTION_DAYS` | `30` (configured; automated cleanup is not implemented yet) | No |
+| `RETENTION_DAYS` | `30` (expired uploads are removed on API startup) | No |
 | `VITE_API_URL` | API service's HTTPS URL, supplied to the frontend build by Blueprint | No |
 
 Never place these credentials in `.env.example`, GitHub Actions, source code, or a Vite `VITE_*` variable. Local `.env` files are ignored by Git.

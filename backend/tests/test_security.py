@@ -66,8 +66,9 @@ def test_injection_path_traversal_double_extension_and_mime_spoofing_are_rejecte
 def test_oversized_upload_is_rejected_and_preview_is_authorized_and_nosniff():
     with audit_client() as c:
         h,slug=owner(c)
+        settings_response=c.put("/api/business/settings",headers=h,json={"max_file_mb":1})
+        assert settings_response.status_code==200
         session=c.post(f"/api/public/upload/{slug}/create",json={}).json()
-        settings.max_file_mb=1
         try:
             big=c.post(f"/api/public/upload/{slug}/file",data={"upload_id":str(session["upload_id"])},files={"file":("large.txt",b"x"*(1024*1024+1),"text/plain")})
             assert big.status_code==413
