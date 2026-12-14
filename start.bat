@@ -42,10 +42,22 @@ if not exist "frontend\node_modules\vite\bin\vite.js" (
 if not exist "backend\.env" copy "backend\.env.example" "backend\.env" >nul
 
 start "QR Sender API" /D "%~dp0backend" cmd /k ".venv\Scripts\python.exe -m uvicorn app.main:app --reload"
-timeout /t 3 /nobreak >nul
+echo Waiting for the QR Sender API health check...
+for /L %%i in (1,1,30) do (
+  backend\.venv\Scripts\python.exe -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=1)" >nul 2>nul
+  if not errorlevel 1 goto :api_ready
+  timeout /t 1 /nobreak >nul
+)
+echo The QR Sender API did not become ready on http://127.0.0.1:8000.
+echo Check the QR Sender API window for missing dependencies or startup errors.
+pause
+exit /b 1
+
+:api_ready
+echo API is ready.
 start "QR Sender Website" /D "%~dp0frontend" cmd /k "npm run dev"
-timeout /t 3 /nobreak >nul
-start "" "http://localhost:5173"
+timeout /t 2 /nobreak >nul
+start "" "http://127.0.0.1:5173"
 echo QR Sender is starting. Keep the API and Website windows open while you use it.
 exit /b 0
 
