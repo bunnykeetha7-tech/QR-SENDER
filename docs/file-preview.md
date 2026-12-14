@@ -1,0 +1,7 @@
+# File preview
+
+The business dashboard provides authenticated preview, download and share actions for received files, regardless of whether the desktop receiver has confirmed delivery. A pending status means the receiver queue is still waiting; it does not prevent the owner from opening or downloading the file. On mobile browsers that support file sharing, Share opens the system share sheet with the file attached. If direct file sharing is unavailable, QR Sender downloads a copy that can be attached to another app. Image rows request server-generated 320px thumbnails and the thumbnail itself opens the viewer; opening a preview fetches the file as an authenticated blob. Image preview includes zoom, full-screen and previous/next navigation. Video uses native browser controls for play/pause, timeline, volume and full screen; unsupported codecs show an explanatory error. PDF rendering uses the browser's built-in PDF viewer inside a sandboxed frame.
+
+The desktop receiver opens downloaded items with a double-click. PySide6 image viewing supports zoom, full screen and arrow-key navigation. Videos use Qt Multimedia controls; codec errors state that the installed multimedia backend cannot play the codec. PDF preview uses Qt PDF when present and falls back to the system viewer if those modules are unavailable.
+
+Preview links are exposed only for supported content; file bytes require owner authorization in the dashboard and local destination access in the receiver. `nosniff`, inline MIME validation and sandbox headers are used for browser previews.
