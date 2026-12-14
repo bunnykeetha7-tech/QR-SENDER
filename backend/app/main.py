@@ -79,7 +79,7 @@ def cleanup_expired_uploads():
 app=FastAPI(title="QR Sender API",version="0.1.0",lifespan=lifespan,docs_url=None if settings.environment.lower()=="production" else "/docs",redoc_url=None if settings.environment.lower()=="production" else "/redoc")
 app.add_middleware(CORSMiddleware,allow_origins=settings.cors_origins,allow_methods=["GET","POST","PUT","DELETE","OPTIONS"],allow_headers=["Authorization","Content-Type","X-Upload-Token"],allow_credentials=False)
 _rate_lock=threading.Lock(); _rate_events=defaultdict(deque)
-_RATE_POLICIES=(("/api/auth/login",12,60),("/api/auth/register",5,3600),("/api/public/upload/",50,60),("/api/public/upload/",250,3600))
+_RATE_POLICIES=(("/api/auth/login",12,60),("/api/auth/register",5,3600),("/api/auth/change-password",5,3600),("/api/public/upload/",50,60),("/api/public/upload/",250,3600))
 
 @app.middleware("http")
 async def security_middleware(request:Request,call_next):
@@ -142,6 +142,20 @@ def logout(authorization:str|None=Header(default=None),db:Session=Depends(get_db
     db.merge(RevokedToken(jti=claims["jti"],expires_at=datetime.fromtimestamp(claims["exp"],timezone.utc)));db.commit()
     return {"logged_out":True}
 
+@app.post("/api/auth/change-password")
+def change_password(data:dict,authorization:str|None=Header(default=None),db:Session=Depends(get_db)):
+    uid=owner_id(authorization,db); user=db.get(User,uid)
+    current=str(data.get("current_password","")); new=str(data.get("new_password",""))
+    if len(new)<10 or len(new)>1024: raise HTTPException(400,"New password must be between 10 and 1024 characters")
+    try: valid=bool(len(current)<=1024 and hashing.verify(user.password_hash,current))
+    except (VerifyMismatchError,VerificationError): valid=False
+    if not valid: raise HTTPException(400,"Current password is incorrect")
+    try: same_password=hashing.verify(user.password_hash,new)
+    except VerifyMismatchError: same_password=False
+    if same_password: raise HTTPException(400,"Choose a different password")
+    user.password_hash=hashing.hash(new); db.commit()
+    return {"password_changed":True}
+
 @app.post("/api/business")
 def create_business(data:dict,authorization:str|None=Header(default=None),db:Session=Depends(get_db)):
     uid=owner_id(authorization,db); name=str(data.get("business_name","")).strip()
@@ -199,6 +213,7 @@ def qr_info(authorization:str|None=Header(default=None),db:Session=Depends(get_d
 def qr_generate(authorization:str|None=Header(default=None),db:Session=Depends(get_db)):
     b=business_for(owner_id(authorization,db),db)
     if not b.qr: b.qr=QRCode(token=secrets.token_urlsafe(18),public_url=f"{settings.public_base_url.rstrip('/')}/upload/{b.business_slug}"); db.commit()
+    elif not b.qr.is_active: b.qr.is_active=True; db.commit()
     return {"url":b.qr.public_url,"active":b.qr.is_active}
 
 @app.get("/api/qr/download")

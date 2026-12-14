@@ -49,3 +49,20 @@ def test_business_upload_policy_and_receiver_registration():
         assert receiver.status_code==200
         assert len(receiver.json()['device_token'])>=40
         assert c.get('/api/receivers',headers=h).json()[0]['device_name']=="Front counter"
+
+def test_password_change_and_qr_reactivation_keep_the_permanent_url():
+    with TestClient(app) as c:
+        email=f"account-{os.urandom(4).hex()}@example.com"
+        old="a-secure-test-password";new="a-different-secure-password"
+        auth=c.post('/api/auth/register',json={"name":"Account Owner","email":email,"password":old})
+        h={"Authorization":"Bearer "+auth.json()['access_token']}
+        business=c.post('/api/business',headers=h,json={"business_name":"Permanent QR Shop"}).json()
+        url=business['public_url']
+        assert c.post('/api/qr/revoke',headers=h).json()['active'] is False
+        assert c.get('/api/public/business/'+business['business_slug']).status_code==404
+        regenerated=c.post('/api/qr/generate',headers=h).json()
+        assert regenerated['active'] is True and regenerated['url']==url
+        changed=c.post('/api/auth/change-password',headers=h,json={"current_password":old,"new_password":new})
+        assert changed.status_code==200
+        assert c.post('/api/auth/login',json={"email":email,"password":old}).status_code==401
+        assert c.post('/api/auth/login',json={"email":email,"password":new}).status_code==200
